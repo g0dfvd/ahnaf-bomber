@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHNAF BOMBER — By @g0dfvd</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="container">
+    <div class="header">
+      <div class="glitch-text" data-text="AHNAF BOMBER">AHNAF BOMBER</div>
+      <div class="subtitle">Bangladesh Bulk SMS & Call Bombing System</div>
+      <div class="credit">Coded by <span class="telegram-link">@g0dfvd</span></div>
+      <div class="status-badge" id="statusBadge">● READY</div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="sms" onclick="switchTab('sms')">
+          <span class="tab-icon">✉</span> SMS BOMB
+        </button>
+        <button class="tab" data-tab="call" onclick="switchTab('call')">
+          <span class="tab-icon">📞</span> CALL BOMB
+        </button>
+      </div>
+
+      <div id="smsTab" class="tab-content active">
+        <div class="input-group">
+          <label>Target Number (Bangladesh)</label>
+          <div class="phone-input-wrapper">
+            <span class="country-code">+88</span>
+            <input type="text" id="smsNumber" class="phone-input" placeholder="01XXXXXXXXX" maxlength="11">
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group half">
+            <label>Amount</label>
+            <input type="number" id="smsAmount" class="input-field" value="30" min="1" max="100">
+          </div>
+          <div class="input-group half">
+            <label>Delay (seconds)</label>
+            <input type="number" id="smsDelay" class="input-field" value="2" min="1" max="10">
+          </div>
+        </div>
+        <button class="bomb-btn" id="smsBtn" onclick="startSMSBomb()">
+          <span class="btn-icon">⚡</span> START SMS BOMBING
+        </button>
+      </div>
+
+      <div id="callTab" class="tab-content">
+        <div class="input-group">
+          <label>Target Number (Bangladesh)</label>
+          <div class="phone-input-wrapper">
+            <span class="country-code">+88</span>
+            <input type="text" id="callNumber" class="phone-input" placeholder="01XXXXXXXXX" maxlength="11">
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group half">
+            <label>Amount</label>
+            <input type="number" id="callAmount" class="input-field" value="20" min="1" max="50">
+          </div>
+          <div class="input-group half">
+            <label>Delay (seconds)</label>
+            <input type="number" id="callDelay" class="input-field" value="3" min="2" max="15">
+          </div>
+        </div>
+        <button class="bomb-btn call-btn" id="callBtn" onclick="startCallBomb()">
+          <span class="btn-icon">📞</span> START CALL BOMBING
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-card" id="statsCard" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="statSent">0</div>
+          <div class="stat-label">Sent</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="statTarget">-</div>
+          <div class="stat-label">Target</div>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="log-card" id="logCard">
+      <div class="log-header">
+        <span>⚡ LIVE LOGS</span>
+        <button class="clear-btn" onclick="clearLogs()">CLEAR</button>
+      </div>
+      <div class="log-content" id="logContent">
+        <div class="log-line info">[SYSTEM] AHNAF BOMBER v1.0 initialized...</div>
+        <div class="log-line info">[SYSTEM] Ready for operation</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>🔴 For Educational & Security Testing Only</p>
+      <p>Telegram: <a href="https://t.me/g0dfvd" target="_blank">@g0dfvd</a></p>
+    </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
